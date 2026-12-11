@@ -219,7 +219,7 @@ object YouTubeGlassRuntime {
             val controller = GlassController(this, target, kind, cfg.intensity)
             val host = ForwardingGlassComposeView(activity, target)
             controller.host = host
-            host.setContent { GlassOverlayContent(controller) }
+            host.setGlassContent { GlassOverlayContent(controller) }
 
             val params = FrameLayout.LayoutParams(target.width, target.height)
             updateMargins(target, params)
@@ -336,7 +336,23 @@ object YouTubeGlassRuntime {
     private class ForwardingGlassComposeView(
         activity: Activity,
         private val target: View
-    ) : ComposeView(activity) {
+    ) : FrameLayout(activity) {
+        private val composeView = ComposeView(activity)
+
+        init {
+            addView(
+                composeView,
+                FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+            )
+        }
+
+        fun setGlassContent(content: @Composable () -> Unit) {
+            composeView.setContent(content)
+        }
+
         override fun dispatchTouchEvent(event: MotionEvent): Boolean {
             val copy = MotionEvent.obtain(event)
             val hostLocation = IntArray(2)
@@ -351,8 +367,9 @@ object YouTubeGlassRuntime {
                 target.dispatchTouchEvent(copy)
             } catch (_: Throwable) {
                 false
+            } finally {
+                copy.recycle()
             }
-            copy.recycle()
             return handled
         }
     }
