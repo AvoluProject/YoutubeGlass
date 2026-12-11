@@ -4,8 +4,8 @@ plugins {
 }
 android {
     namespace = "com.avoluproject.youtubeglass"
-    compileSdk = 36
-    buildToolsVersion = "36.0.0"
+    compileSdk = 37
+    buildToolsVersion = "37.0.0"
     defaultConfig {
         applicationId = "com.avoluproject.youtubeglass"
         minSdk = 23
