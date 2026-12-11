@@ -101,12 +101,13 @@ object YouTubeGlassRuntime {
     fun onControlChanged(view: View) {
         var current: View? = view
         while (current != null) {
-            val controller = synchronized(controllers) { controllers[current] }
+            val node = current
+            val controller = synchronized(controllers) { controllers[node] }
             if (controller != null) {
                 controller.refreshValue()
                 controller.requestCapture()
             }
-            current = current.parent as? View
+            current = node.parent as? View
         }
     }
 
