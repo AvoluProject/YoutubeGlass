@@ -10,9 +10,17 @@ class SettingsProvider : ContentProvider() {
     override fun onCreate(): Boolean = true
 
     override fun call(method: String, arg: String?, extras: Bundle?): Bundle? {
-        if (method != GlassContract.PROVIDER_METHOD) return super.call(method, arg, extras)
-        val ctx = context ?: return null
-        return SettingsStore.load(ctx).toBundle()
+        if (method != "get_config") return super.call(method, arg, extras)
+        val context = context ?: return null
+        val config = SettingsStore.load(context)
+        return Bundle().apply {
+            putBoolean("enabled", config.enabled)
+            putBoolean("navigation", config.navigation)
+            putBoolean("toggles", config.toggles)
+            putBoolean("sliders", config.sliders)
+            putBoolean("buttons", config.buttons)
+            putFloat("intensity", config.intensity)
+        }
     }
 
     override fun query(
