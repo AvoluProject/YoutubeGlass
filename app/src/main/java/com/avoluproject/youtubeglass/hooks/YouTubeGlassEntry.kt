@@ -38,7 +38,7 @@ class YouTubeGlassEntry : IXposedHookLoadPackage {
             XposedHelpers.findAndHookMethod(
                 CompoundButton::class.java,
                 "setChecked",
-                Boolean.TYPE,
+                Boolean::class.javaPrimitiveType!!,
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         (param.thisObject as? View)?.let(YouTubeGlassRuntime::onControlChanged)
@@ -49,7 +49,7 @@ class YouTubeGlassEntry : IXposedHookLoadPackage {
             XposedHelpers.findAndHookMethod(
                 ProgressBar::class.java,
                 "setProgress",
-                Integer.TYPE,
+                Int::class.javaPrimitiveType!!,
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         (param.thisObject as? View)?.let(YouTubeGlassRuntime::onControlChanged)
@@ -60,7 +60,7 @@ class YouTubeGlassEntry : IXposedHookLoadPackage {
             XposedHelpers.findAndHookMethod(
                 View::class.java,
                 "setSelected",
-                Boolean.TYPE,
+                Boolean::class.javaPrimitiveType!!,
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         (param.thisObject as? View)?.let(YouTubeGlassRuntime::onControlChanged)
@@ -71,7 +71,7 @@ class YouTubeGlassEntry : IXposedHookLoadPackage {
             XposedHelpers.findAndHookMethod(
                 View::class.java,
                 "setActivated",
-                Boolean.TYPE,
+                Boolean::class.javaPrimitiveType!!,
                 object : XC_MethodHook() {
                     override fun afterHookedMethod(param: MethodHookParam) {
                         (param.thisObject as? View)?.let(YouTubeGlassRuntime::onControlChanged)
