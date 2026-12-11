@@ -1,4 +1,7 @@
 package com.kyant.backdrop.catalog.utils
 
-expect suspend fun awaitFrame()
+import kotlinx.coroutines.android.awaitFrame as coroutineAwaitFrame
 
+suspend fun awaitFrame() {
+    coroutineAwaitFrame()
+}
