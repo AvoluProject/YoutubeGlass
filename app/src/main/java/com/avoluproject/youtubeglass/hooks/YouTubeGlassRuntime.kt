@@ -41,7 +41,6 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.LifecycleRegistry
-import androidx.lifecycle.ViewTreeLifecycleOwner
 import com.kyant.backdrop.backdrops.layerBackdrop
 import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.catalog.components.LiquidBottomTab
@@ -471,6 +470,22 @@ object YouTubeGlassRuntime {
         fun destroy() { registry.currentState = Lifecycle.State.DESTROYED }
     }
 
+    private fun attachLifecycleOwner(view: View, owner: LifecycleOwner) {
+        val tagId = runCatching {
+            Class.forName("androidx.lifecycle.runtime.R\\u0024id")
+                .getField("view_tree_lifecycle_owner")
+                .getInt(null)
+        }.getOrElse {
+            view.resources.getIdentifier(
+                "view_tree_lifecycle_owner",
+                "id",
+                view.context.packageName
+            )
+        }
+        check(tagId != 0) { "AndroidX lifecycle owner tag resource was not found" }
+        view.setTag(tagId, owner)
+    }
+
     private class ForwardingGlassComposeView(
         activity: Activity,
         private val target: View
@@ -479,7 +494,7 @@ object YouTubeGlassRuntime {
         private val composeView = ComposeView(activity)
 
         init {
-            ViewTreeLifecycleOwner.set(composeView, lifecycleOwner)
+            attachLifecycleOwner(composeView, lifecycleOwner)
             composeView.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
             addView(
                 composeView,
