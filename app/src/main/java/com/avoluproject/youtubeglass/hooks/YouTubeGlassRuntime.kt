@@ -565,11 +565,12 @@ object YouTubeGlassRuntime {
     private fun GlassOverlayContent(controller: GlassController) {
         val backdrop = rememberLayerBackdrop()
         val bitmap by controller.snapshot
+        val currentBitmap = bitmap
         val alpha = controller.intensity.coerceIn(0.2f, 1f)
         Box(Modifier.fillMaxSize()) {
-            if (bitmap != null && !bitmap.isRecycled) {
+            if (currentBitmap != null && !currentBitmap.isRecycled) {
                 Image(
-                    bitmap = bitmap.asImageBitmap(),
+                    bitmap = currentBitmap.asImageBitmap(),
                     contentDescription = null,
                     modifier = Modifier.fillMaxSize().layerBackdrop(backdrop),
                     contentScale = ContentScale.FillBounds
