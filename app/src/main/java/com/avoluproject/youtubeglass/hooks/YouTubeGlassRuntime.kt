@@ -515,6 +515,14 @@ object YouTubeGlassRuntime {
         }
 
         override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+            // Give the original Compose Liquid Glass control first chance to handle its gesture.
+            try {
+                if (super.dispatchTouchEvent(event)) return true
+            } catch (t: Throwable) {
+                XposedBridge.log("YouTubeGlass: Compose touch dispatch ignored: ${t.javaClass.simpleName}")
+            }
+
+            // Preserve native YouTube behavior when the glass surface does not consume the event.
             val copy = MotionEvent.obtain(event)
             try {
                 val hostLocation = IntArray(2)
@@ -527,7 +535,7 @@ object YouTubeGlassRuntime {
                 )
                 return target.dispatchTouchEvent(copy)
             } catch (t: Throwable) {
-                XposedBridge.log("YouTubeGlass: touch forwarding ignored: ${t.javaClass.simpleName}")
+                XposedBridge.log("YouTubeGlass: native touch forwarding ignored: ${t.javaClass.simpleName}")
                 return false
             } finally {
                 copy.recycle()

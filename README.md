@@ -9,6 +9,10 @@ Root + LSPosed module that brings the original Liquid Glass 2.0.1 components int
 - Master app with live preview, per-category switches, intensity and Apply & Restart.
 - LSPosed scope limited to YouTube (com.google.android.youtube).
 
+## Runtime stability updates (0.1.1-0.1.2)
+
+- Compose receives gestures first; unhandled input falls back to the original YouTube view.
+
 ## Runtime safety update (0.1.1)
 
 - Each injected ComposeView receives its own LifecycleOwner because the host YouTube Activity is not guaranteed to provide AndroidX lifecycle owners.
