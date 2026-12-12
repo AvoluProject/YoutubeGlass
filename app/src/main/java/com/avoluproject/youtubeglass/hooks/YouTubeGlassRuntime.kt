@@ -471,21 +471,22 @@ object YouTubeGlassRuntime {
     }
 
     private fun attachLifecycleOwner(view: View, owner: LifecycleOwner) {
-        val tagId = runCatching {
-            Class.forName("androidx.lifecycle.runtime.R" + '
-                .getField("view_tree_lifecycle_owner")
-                .getInt(null)
-        }.getOrElse {
+        val appTagId = view.resources.getIdentifier(
+            "view_tree_lifecycle_owner",
+            "id",
+            view.context.packageName
+        )
+        val libraryTagId = if (appTagId == 0) {
             view.resources.getIdentifier(
                 "view_tree_lifecycle_owner",
                 "id",
-                view.context.packageName
+                "androidx.lifecycle.runtime"
             )
-        }
+        } else 0
+        val tagId = if (appTagId != 0) appTagId else libraryTagId
         check(tagId != 0) { "AndroidX lifecycle owner tag resource was not found" }
         view.setTag(tagId, owner)
     }
-
     private class ForwardingGlassComposeView(
         activity: Activity,
         private val target: View
